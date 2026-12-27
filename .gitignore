@@ -1,0 +1,12 @@
+node_modules/
+dist/
+server/dist/
+client/dist/
+.env
+server/.env
+client/.env
+server/data/nivasa.db.json
+data/nivasa.db.json
+*.tsbuildinfo
+*.log
+.DS_Store

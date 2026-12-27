@@ -1,0 +1,309 @@
+/* Scoped strictly to .pl-landing — Premium Architectural Warm Beige Edition */
+
+.pl-landing {
+  --pl-bg: #f5efe6;
+  --pl-bg-elevated: #fffdf9;
+  --pl-surface: rgba(255, 253, 249, 0.84);
+  --pl-border: rgba(35, 75, 90, 0.16);
+  --pl-border-subtle: rgba(112, 98, 83, 0.16);
+  --pl-text: #1f1b16;
+  --pl-text-muted: #564a3e;
+  --pl-text-dim: #8a7b6b;
+  --pl-teal: #234b5a;
+  --pl-teal-bright: #2e5f71;
+  --pl-amber: #c98a35;
+  --pl-amber-glow: #e7a855;
+  --pl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--pl-bg);
+  color: var(--pl-text);
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+.pl-landing ::selection {
+  background: rgba(231, 168, 85, 0.28);
+  color: #1f1b16;
+}
+
+/* Display & Mono typography scoped */
+.pl-display {
+  font-family: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.pl-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Shared PortalGL WebGL Canvas Layer */
+.pl-canvas-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Content layer floats cleanly with WebGL layer */
+.pl-content-layer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Subtle architectural drafting grid on warm linen */
+.pl-grid {
+  background-image:
+    linear-gradient(to right, rgba(35, 75, 90, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 75, 90, 0.065) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.pl-dots {
+  background-image: radial-gradient(rgba(35, 75, 90, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle paper grain atmosphere */
+.pl-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: radial-gradient(rgba(31, 27, 22, 0.7) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Header glass bar */
+.pl-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.45s var(--pl-ease),
+    border-color 0.45s var(--pl-ease),
+    backdrop-filter 0.45s var(--pl-ease);
+}
+
+.pl-header.pl-scrolled {
+  background-color: rgba(245, 239, 230, 0.84);
+  border-bottom-color: rgba(112, 98, 83, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Hairline animated underline link */
+.pl-nav-link {
+  position: relative;
+  color: var(--pl-text-muted);
+  transition: color 0.3s ease;
+}
+
+.pl-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--pl-teal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s var(--pl-ease);
+}
+
+.pl-nav-link:hover {
+  color: var(--pl-teal);
+}
+
+.pl-nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* PortalGL Signature Drafting Frame Brackets */
+.pl-frame {
+  position: relative;
+  border: 1px solid rgba(35, 75, 90, 0.18);
+}
+
+.pl-frame::before,
+.pl-frame::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  border-color: var(--pl-teal);
+  opacity: 0.72;
+  transition: opacity 0.35s ease;
+}
+
+.pl-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.pl-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+/* Marquee strip */
+@keyframes plMarquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.pl-marquee {
+  display: flex;
+  width: max-content;
+  animation: plMarquee 36s linear infinite;
+  will-change: transform;
+}
+
+.pl-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Scroll cue bounce line */
+@keyframes plScrollLine {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 140%, 0);
+    opacity: 0;
+  }
+}
+
+.pl-scroll-indicator {
+  animation: plScrollLine 2.2s var(--pl-ease) infinite;
+}
+
+/* Soft pulsing indicator dot */
+@keyframes plPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.25); }
+}
+
+.pl-pulse {
+  animation: plPulse 2.6s ease-in-out infinite;
+}
+
+/* Expandable feature row transition */
+.pl-feature-row {
+  border-bottom: 1px solid rgba(112, 98, 83, 0.18);
+  transition: background-color 0.4s var(--pl-ease), border-color 0.4s var(--pl-ease);
+}
+
+.pl-feature-row:hover {
+  background-color: rgba(235, 225, 210, 0.55);
+  border-bottom-color: rgba(35, 75, 90, 0.35);
+}
+
+.pl-feature-row.pl-open {
+  background-color: rgba(255, 253, 249, 0.85);
+  border-bottom-color: rgba(35, 75, 90, 0.42);
+}
+
+/* Smooth accordion panel */
+.pl-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.55s var(--pl-ease), opacity 0.45s var(--pl-ease);
+}
+
+.pl-accordion.pl-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.pl-accordion > div {
+  overflow: hidden;
+}
+
+/* Soft warm champagne & mist-teal atmospheric glows */
+.pl-glow-teal {
+  background: radial-gradient(circle, rgba(35, 75, 90, 0.13) 0%, rgba(35, 75, 90, 0) 68%);
+}
+
+.pl-glow-amber {
+  background: radial-gradient(circle, rgba(231, 168, 85, 0.24) 0%, rgba(231, 168, 85, 0) 68%);
+}
+
+/* Magnetic CTA buttons */
+.pl-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: 9999px;
+  background: #234b5a;
+  color: #fcfaf6;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.85rem 1.75rem;
+  box-shadow: 0 12px 32px -12px rgba(35, 75, 90, 0.42);
+  transition: background-color 0.35s var(--pl-ease), box-shadow 0.4s var(--pl-ease);
+  cursor: pointer;
+}
+
+.pl-btn-primary:hover {
+  background: #183641;
+  box-shadow: 0 18px 42px -10px rgba(35, 75, 90, 0.5);
+}
+
+.pl-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(35, 75, 90, 0.26);
+  background: rgba(255, 253, 249, 0.72);
+  color: #234b5a;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.85rem 1.6rem;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.35s var(--pl-ease), background-color 0.35s var(--pl-ease), color 0.3s ease;
+  cursor: pointer;
+}
+
+.pl-btn-ghost:hover {
+  border-color: #234b5a;
+  background: #fffdf9;
+  color: #183641;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .pl-marquee,
+  .pl-scroll-indicator,
+  .pl-pulse {
+    animation: none !important;
+  }
+}
+
+/* WebGL fallback halo shown if WebGL context cannot initialize */
+.pl-webgl-fallback {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(231, 168, 85, 0.22), transparent 36%),
+    radial-gradient(circle at 50% 45%, rgba(35, 75, 90, 0.14), transparent 62%);
+}

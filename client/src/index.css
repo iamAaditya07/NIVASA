@@ -1,0 +1,680 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand Mark Accents (from uploaded NIVASA logo) */
+  --color-portal: #234b5a;
+  --color-portal-deep: #152f39;
+  --color-portal-soft: #2e5f71;
+  --color-amber-mark: #e7a855;
+
+  /* Premium Warm Beige / Linen Surface Scale */
+  --color-cream-50: #fcfaf6;
+  --color-cream-100: #f5efe6;
+  --color-cream-200: #ebe1d2;
+  --color-cream-300: #ded0bb;
+  --color-cream-400: #c8b396;
+
+  /* Deep Teal & Champagne Bronze Accent Scale */
+  --color-bronze-50: #f9f5ee;
+  --color-bronze-100: #f0e8da;
+  --color-bronze-200: #dfd1b9;
+  --color-bronze-300: #c9b28d;
+  --color-bronze-400: #ab895d;
+  --color-bronze-500: #8f6b43;
+  --color-bronze-600: #7a5836;
+  --color-bronze-700: #234b5a;
+  --color-bronze-800: #1b3b47;
+  --color-bronze-900: #142c36;
+  --color-bronze-950: #1f1b16;
+
+  /* Warm Espresso / Taupe Neutral Scale */
+  --color-espresso-50: #faf7f2;
+  --color-espresso-100: #efe9df;
+  --color-espresso-200: #e1d7c8;
+  --color-espresso-300: #cbc0ae;
+  --color-espresso-400: #938574;
+  --color-espresso-500: #706253;
+  --color-espresso-600: #564a3e;
+  --color-espresso-700: #42382f;
+  --color-espresso-800: #2e2720;
+  --color-espresso-900: #1f1b16;
+  --color-espresso-950: #14110e;
+
+  /* Alias legacy tokens */
+  --color-royal: #234b5a;
+  --color-royal-deep: #152f39;
+  --color-royal-hover: #1b3b47;
+  --color-royal-soft: #f5efe6;
+
+  /* Motion Curves */
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+}
+
+:root {
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f5efe6;
+    color: #1f1b16;
+    text-rendering: optimizeLegibility;
+    color-scheme: light;
+  }
+}
+
+/* ---------- Silky GPU-Composited Keyframe Animations ---------- */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale3d(0.96, 0.96, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes drawerIn {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes toastIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(20px, 8px, 0) scale3d(0.97, 0.97, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(0.35deg);
+  }
+}
+
+@keyframes ambientDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(18px, -14px, 0) scale(1.04);
+  }
+  66% {
+    transform: translate3d(-14px, 12px, 0) scale(0.97);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale3d(1.16, 1.16, 1);
+  }
+}
+
+@keyframes scanLine {
+  0%, 100% {
+    transform: translate3d(0, 0%, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(0, 175px, 0);
+    opacity: 1;
+  }
+}
+
+.animate-scan-line {
+  animation: scanLine 2.8s var(--ease-soft) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.68s var(--ease-silk) both;
+  will-change: transform, opacity;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.42s var(--ease-soft) both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.38s var(--ease-silk) both;
+  will-change: transform, opacity;
+}
+
+.animate-drawer-in {
+  animation: drawerIn 0.42s var(--ease-silk) both;
+  will-change: transform;
+}
+
+.animate-toast-in {
+  animation: toastIn 0.44s var(--ease-silk) both;
+  will-change: transform, opacity;
+}
+
+.animate-float-slow {
+  animation: floatSlow 7.5s var(--ease-soft) infinite;
+  will-change: transform;
+}
+
+.animate-ambient-drift {
+  animation: ambientDrift 16s var(--ease-soft) infinite;
+  will-change: transform;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 3s var(--ease-soft) infinite;
+  will-change: transform, opacity;
+}
+
+.delay-75 { animation-delay: 75ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-225 { animation-delay: 225ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* Smooth silk transition helper for interactive elements */
+.transition-silk {
+  transition-property: transform, opacity, background-color, border-color, color, box-shadow;
+  transition-duration: 360ms;
+  transition-timing-function: var(--ease-silk);
+}
+
+/* Silky 3D focus-in animation for page transitions & modals */
+@keyframes depthFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale3d(0.985, 0.985, 1);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    filter: blur(0);
+  }
+}
+
+.animate-depth-up {
+  animation: depthFadeUp 0.65s var(--ease-silk) both;
+  will-change: transform, opacity, filter;
+}
+
+@keyframes modalIn3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(6deg) translate3d(0, 18px, 0) scale3d(0.96, 0.96, 1);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translate3d(0, 0, 0) scale3d(1, 1, 1);
+    filter: blur(0);
+  }
+}
+
+.animate-modal-3d {
+  animation: modalIn3D 0.45s var(--ease-silk) both;
+  will-change: transform, opacity, filter;
+}
+
+/* Global warm beige drafting grid texture for banners & backdrops */
+.nivasa-draft-grid {
+  background-image:
+    linear-gradient(to right, rgba(35, 75, 90, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 75, 90, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.nivasa-draft-grid-light {
+  position: relative;
+}
+
+.nivasa-draft-grid-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(245, 239, 230, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 239, 230, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  z-index: 0;
+}
+
+/* Cursor-reactive champagne spotlight for interactive cards */
+.nivasa-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.nivasa-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-o, 0);
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(231, 168, 85, 0.14),
+    rgba(35, 75, 90, 0.04) 45%,
+    transparent 72%
+  );
+  transition: opacity 0.4s var(--ease-soft);
+  z-index: 1;
+}
+
+.nivasa-spotlight > * {
+  position: relative;
+  z-index: 2;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Luxury subtle lift & warm bronze glow on interactive cards */
+.card-interactive {
+  transition: transform 0.46s var(--ease-silk),
+              box-shadow 0.46s var(--ease-silk),
+              border-color 0.36s var(--ease-soft),
+              background-color 0.36s var(--ease-soft);
+  will-change: transform;
+}
+
+.card-interactive:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: rgba(35, 75, 90, 0.32);
+  box-shadow: 0 20px 42px -18px rgba(35, 75, 90, 0.18), 0 6px 14px -6px rgba(67, 45, 28, 0.06);
+}
+
+/* Smooth GPU-composited underline link */
+.nav-link-royal,
+.nav-link-beige {
+  position: relative;
+}
+.nav-link-royal::after,
+.nav-link-beige::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1.5px;
+  width: 100%;
+  border-radius: 9999px;
+  background-color: #234b5a;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s var(--ease-silk);
+}
+.nav-link-royal:hover::after,
+.nav-link-beige:hover::after {
+  transform: scaleX(1);
+}
+
+/* Subtle warm beige scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c8b396;
+  border-radius: 9999px;
+  transition: background-color 0.25s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #234b5a;
+}
+
+/* ---------- PortalGL-Inspired Architectural Blueprint System ---------- */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(140, 100, 60, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(140, 100, 60, 0.085) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(231, 168, 85, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(231, 168, 85, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.blueprint-dots {
+  background-image: radial-gradient(rgba(35, 75, 90, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Infinite smooth marquee strip */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Radar / biometric reticle rotation */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-spin-slow-reverse {
+  animation: spinSlow 18s linear infinite reverse;
+  will-change: transform;
+}
+
+/* Scroll-linked reveal utility with soft depth & micro-focus */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale3d(0.985, 0.985, 1);
+  filter: blur(4px);
+  transition:
+    opacity 0.95s var(--ease-silk),
+    transform 0.95s var(--ease-silk),
+    filter 0.85s var(--ease-silk);
+  will-change: opacity, transform, filter;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  filter: blur(0);
+}
+
+/* Silky 3D focus-in animation for interactive tab/role switches */
+@keyframes depthIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, -24px) scale3d(0.975, 0.975, 1);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    filter: blur(0);
+  }
+}
+
+.animate-depth-in {
+  animation: depthIn 0.56s var(--ease-silk) both;
+  will-change: transform, opacity, filter;
+}
+
+/* 3D Stage & Layered Plane Helpers */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.stage-3d {
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+}
+
+/* Cursor-reactive warm specular glare overlay */
+.spotlight-surface {
+  position: relative;
+}
+
+.spotlight-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-o, 0);
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(231, 168, 85, 0.16),
+    rgba(255, 253, 249, 0.08) 40%,
+    transparent 70%
+  );
+  transition: opacity 0.45s var(--ease-soft);
+  z-index: 2;
+}
+
+.spotlight-surface-dark::before {
+  background: radial-gradient(
+    380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(231, 168, 85, 0.22),
+    rgba(252, 250, 246, 0.06) 45%,
+    transparent 72%
+  );
+}
+
+/* Real CSS 3D Rotating Architectural Cube */
+@keyframes cubeOrbit {
+  0% {
+    transform: rotateX(-22deg) rotateY(0deg);
+  }
+  50% {
+    transform: rotateX(-16deg) rotateY(180deg);
+  }
+  100% {
+    transform: rotateX(-22deg) rotateY(360deg);
+  }
+}
+
+.cube-3d {
+  position: relative;
+  width: 156px;
+  height: 156px;
+  transform-style: preserve-3d;
+  animation: cubeOrbit 20s linear infinite;
+  will-change: transform;
+}
+
+.cube-3d:hover {
+  animation-play-state: paused;
+}
+
+.cube-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(231, 168, 85, 0.38);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(35, 75, 90, 0.46), rgba(21, 47, 57, 0.28));
+  box-shadow: inset 0 0 28px rgba(231, 168, 85, 0.08);
+  backdrop-filter: blur(2px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: visible;
+}
+
+.cube-front  { transform: translateZ(78px); }
+.cube-back   { transform: rotateY(180deg) translateZ(78px); }
+.cube-right  { transform: rotateY(90deg) translateZ(78px); }
+.cube-left   { transform: rotateY(-90deg) translateZ(78px); }
+.cube-top    { transform: rotateX(90deg) translateZ(78px); }
+.cube-bottom { transform: rotateX(-90deg) translateZ(78px); }
+
+@keyframes orbitRingTilt {
+  0% { transform: rotateX(72deg) rotateZ(0deg); }
+  100% { transform: rotateX(72deg) rotateZ(360deg); }
+}
+
+.animate-orbit-ring {
+  animation: orbitRingTilt 14s linear infinite;
+  will-change: transform;
+}
+
+@keyframes floatBadge3D {
+  0%, 100% {
+    transform: translate3d(0, 0px, 52px);
+  }
+  50% {
+    transform: translate3d(0, -10px, 64px);
+  }
+}
+
+.animate-float-3d {
+  animation: floatBadge3D 6.4s var(--ease-soft) infinite;
+  will-change: transform;
+}
+
+.animate-float-3d-alt {
+  animation: floatBadge3D 7.6s var(--ease-soft) 1.4s infinite;
+  will-change: transform;
+}
+
+/* Drafting corner crosshairs */
+.frame-brackets {
+  position: relative;
+}
+.frame-brackets::before,
+.frame-brackets::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  border-color: #234b5a;
+  opacity: 0.45;
+  transition: opacity 0.4s var(--ease-soft), transform 0.4s var(--ease-silk);
+}
+.frame-brackets::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.frame-brackets::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+.frame-brackets:hover::before,
+.frame-brackets:hover::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-scale-in,
+  .animate-depth-up,
+  .animate-modal-3d,
+  .animate-depth-in,
+  .animate-drawer-in,
+  .animate-toast-in,
+  .animate-float-slow,
+  .animate-float-3d,
+  .animate-float-3d-alt,
+  .animate-ambient-drift,
+  .animate-pulse-soft,
+  .animate-scan-line,
+  .animate-marquee,
+  .animate-spin-slow,
+  .animate-spin-slow-reverse,
+  .cube-3d,
+  .animate-orbit-ring {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .card-interactive:hover {
+    transform: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
